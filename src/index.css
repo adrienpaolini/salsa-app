@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #f43f5e;
+  --color-accent-soft: #fb7185;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-stone-700 bg-stone-800 px-3 py-1.5 text-sm whitespace-nowrap active:bg-stone-700;
+}
+.chip-on {
+  @apply border-accent bg-accent/20 text-rose-100;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-stone-800 px-4 py-2.5 text-sm font-medium active:bg-stone-700 disabled:opacity-40;
+}
+.btn-primary {
+  @apply bg-accent text-white active:bg-rose-600;
+}
+.btn-icon {
+  @apply inline-flex h-10 w-10 items-center justify-center rounded-full active:bg-stone-700;
+}
+.input {
+  @apply w-full rounded-xl border border-stone-700 bg-stone-800 px-3 py-2.5 text-base outline-none focus:border-accent;
+}
+
+input[type='range'].scrub {
+  @apply h-8 w-full cursor-pointer appearance-none bg-transparent;
+}
+input[type='range'].scrub::-webkit-slider-runnable-track {
+  @apply h-1.5 rounded-full bg-stone-600;
+}
+input[type='range'].scrub::-webkit-slider-thumb {
+  @apply -mt-[7px] h-5 w-5 appearance-none rounded-full bg-white;
+}
